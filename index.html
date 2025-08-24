@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Awesome Store</title>
+    <!-- Link to external CSS file -->
+    <link rel="stylesheet" href="style.css">
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts - Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body class="antialiased">
+
+    <!-- Header Section -->
+    <header class="bg-white shadow-md py-4 px-6 md:px-10 lg:px-16 rounded-b-lg">
+        <nav class="flex justify-between items-center max-w-7xl mx-auto">
+            <a href="#" class="text-2xl font-bold text-gray-800 rounded-md p-2 hover:bg-gray-100 transition-colors duration-200">Mini Store</a>
+            <div class="hidden md:flex space-x-6">
+                <a href="#" class="text-gray-600 hover:text-indigo-600 font-medium transition-colors duration-200 rounded-md p-2 hover:bg-gray-50">Home</a>
+                <a href="#" class="text-gray-600 hover:text-indigo-600 font-medium transition-colors duration-200 rounded-md p-2 hover:bg-gray-50">Shop</a>
+                <a href="#" class="text-gray-600 hover:text-indigo-600 font-medium transition-colors duration-200 rounded-md p-2 hover:bg-gray-50">About</a>
+                <a href="#" class="text-gray-600 hover:text-indigo-600 font-medium transition-colors duration-200 rounded-md p-2 hover:bg-gray-50">Contact</a>
+            </div>
+            <div class="flex items-center space-x-4">
+                <!-- Search Input -->
+                <div class="relative hidden sm:block">
+                    <input type="text" id="product-search" placeholder="Search products..." class="pl-10 pr-4 py-2 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-transparent transition-all duration-200">
+                    <svg class="w-5 h-5 absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path></svg>
+                </div>
+                <!-- Cart Icon (now with ID for JS) -->
+                <a href="#" id="cart-icon" class="text-gray-600 hover:text-indigo-600 transition-colors duration-200">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"></path></svg>
+                </a>
+                <button id="mobile-menu-button" class="md:hidden text-gray-600 hover:text-indigo-600 focus:outline-none">
+                    <!-- Mobile Menu Icon -->
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path></svg>
+                </button>
+            </div>
+        </nav>
+        <!-- Mobile Menu (Hidden by default) -->
+        <div id="mobile-menu" class="hidden md:hidden mt-4 space-y-2 text-center">
+            <a href="#" class="block text-gray-600 hover:text-indigo-600 font-medium py-2 px-4 rounded-md hover:bg-gray-50">Home</a>
+            <a href="#" class="block text-gray-600 hover:text-indigo-600 font-medium py-2 px-4 rounded-md hover:bg-gray-50">Shop</a>
+            <a href="#" class="block text-gray-600 hover:text-indigo-600 font-medium py-2 px-4 rounded-md hover:bg-gray-50">About</a>
+            <a href="#" class="block text-gray-600 hover:text-indigo-600 font-medium py-2 px-4 rounded-md hover:bg-gray-50">Contact</a>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="bg-gradient-to-r from-indigo-500 to-purple-600 text-white py-16 px-6 md:px-10 lg:px-16 text-center rounded-lg m-4">
+        <div class="max-w-4xl mx-auto">
+            <h1 class="text-4xl md:text-5xl font-extrabold mb-4 leading-tight">Discover Your Next Favorite Item</h1>
+            <p class="text-lg md:text-xl mb-8 opacity-90">Explore our curated collection of high-quality products, designed to enhance your everyday life.</p>
+            <a href="#" class="inline-block bg-white text-indigo-700 hover:bg-gray-100 font-bold py-3 px-8 rounded-full shadow-lg transform transition-transform duration-300 hover:scale-105">Shop Now</a>
+        </div>
+    </section>
+
+    <!-- Product Listing Section -->
+    <section class="py-12 px-6 md:px-10 lg:px-16">
+        <div class="max-w-7xl mx-auto">
+            <h2 class="text-3xl font-bold text-gray-800 mb-8 text-center">Featured Products</h2>
+
+            <div id="product-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-8">
+
+                <!-- Product Card 1 -->
+                <div class="product-card bg-white rounded-xl shadow-lg overflow-hidden transform transition-transform duration-300 hover:scale-105 hover:shadow-xl cursor-pointer"
+                     data-product-id="1"
+                     data-product-name="Jeans"
+                     data-product-price="199.99"
+                     data-product-desc="A sleek and powerful gadget for modern living. Features a long-lasting battery, high-resolution display, and intuitive controls. Perfect for productivity and entertainment."
+                     data-product-img="https://placehold.co/400x300/a0aec0/ffffff?text=Product+Image+1">
+                    <img src="jeans.jpg" alt="Product 1" class="w-full h-48 object-cover object-center">
+                    <div class="p-6">
+                        <h3 class="text-xl font-semibold text-gray-800 mb-2">Jeans</h3>
+                        <p class="text-gray-600 text-sm mb-4">A sleek and powerful gadget for modern living.</p>
+                        <div class="flex justify-between items-center mb-4">
+                            <span class="text-2xl font-bold text-indigo-600">$120.99</span>
+                            <span class="text-yellow-500">★★★★☆</span>
+                        </div>
+                        <button class="add-to-cart-btn w-full bg-indigo-600 text-white py-3 px-4 rounded-lg font-semibold hover:bg-indigo-700 transition-colors duration-200">Quick View</button>
+                    </div>
+                </div>
+
+                <!-- Product Card 2 -->
+                <div class="product-card bg-white rounded-xl shadow-lg overflow-hidden transform transition-transform duration-300 hover:scale-105 hover:shadow-xl cursor-pointer"
+                     data-product-id="2"
+                     data-product-name="Shirt"
+                     data-product-price="349.00"
+                     data-product-desc="Work in comfort with this high-quality chair. Designed for optimal posture and extended use. Features adjustable lumbar support, armrests, and headrest."
+                     data-product-img="https://placehold.co/400x300/b0bec5/ffffff?text=Product+Image+2">
+                    <img src="shirt.jpg" alt="Product 2" class="w-full h-48 object-cover object-center">
+                    <div class="p-6">
+                        <h3 class="text-xl font-semibold text-gray-800 mb-2">Comfortable Ergonomic Chair</h3>
+                        <p class="text-gray-600 text-sm mb-4">Work in comfort with this high-quality chair.</p>
+                        <div class="flex justify-between items-center mb-4">
+                            <span class="text-2xl font-bold text-indigo-600">$349.00</span>
+                            <span class="text-yellow-500">★★★★★</span>
+                        </div>
+                        <button class="add-to-cart-btn w-full bg-indigo-600 text-white py-3 px-4 rounded-lg font-semibold hover:bg-indigo-700 transition-colors duration-200">Quick View</button>
+                    </div>
+                </div>
+
+                <!-- Product Card 3 -->
+                <div class="product-card bg-white rounded-xl shadow-lg overflow-hidden transform transition-transform duration-300 hover:scale-105 hover:shadow-xl cursor-pointer"
+                     data-product-id="3"
+                     data-product-name="Premium Noise-Cancelling Headphones"
+                     data-product-price="249.50"
+                     data-product-desc="Immersive sound for your audio experience. Blocks out external distractions. Perfect for travel, work, or simply enjoying your favorite music in peace."
+                     data-product-img="https://placehold.co/400x300/9e9e9e/ffffff?text=Product+Image+3">
+                    <img src="headphone.jpg" alt="Product 3" class="w-full h-48 object-cover object-center">
+                    <div class="p-6">
+                        <h3 class="text-xl font-semibold text-gray-800 mb-2">Premium Noise-Cancelling Headphones</h3>
+                        <p class="text-gray-600 text-sm mb-4">Immersive sound for your audio experience.</p>
+                        <div class="flex justify-between items-center mb-4">
+                            <span class="text-2xl font-bold text-indigo-600">$249.50</span>
+                            <span class="text-yellow-500">★★★★☆</span>
+                        </div>
+                        <button class="add-to-cart-btn w-full bg-indigo-600 text-white py-3 px-4 rounded-lg font-semibold hover:bg-indigo-700 transition-colors duration-200">Quick View</button>
+                    </div>
+                </div>
+
+                <!-- Product Card 4 -->
+                <div class="product-card bg-white rounded-xl shadow-lg overflow-hidden transform transition-transform duration-300 hover:scale-105 hover:shadow-xl cursor-pointer"
+                     data-product-id="4"
+                     data-product-name="Smart Home Assistant"
+                     data-product-price="89.00"
+                     data-product-desc="Control your home with simple voice commands. Integrates with various smart devices. Manage your lights, music, thermostat, and more with ease."
+                     data-product-img="https://placehold.co/400x300/cfd8dc/ffffff?text=Product+Image+4">
+                    <img src="smart.webp" alt="Product 4" class="w-full h-48 object-cover object-center">
+                    <div class="p-6">
+                        <h3 class="text-xl font-semibold text-gray-800 mb-2">Smart Home Assistant</h3>
+                        <p class="text-gray-600 text-sm mb-4">Control your home with simple voice commands.</p>
+                        <div class="flex justify-between items-center mb-4">
+                            <span class="text-2xl font-bold text-indigo-600">$89.00</span>
+                            <span class="text-yellow-500">★★★★★</span>
+                        </div>
+                        <button class="add-to-cart-btn w-full bg-indigo-600 text-white py-3 px-4 rounded-lg font-semibold hover:bg-indigo-700 transition-colors duration-200">Quick View</button>
+                    </div>
+                </div>
+
+                <!-- Product Card 5 -->
+                <div class="product-card bg-white rounded-xl shadow-lg overflow-hidden transform transition-transform duration-300 hover:scale-105 hover:shadow-xl cursor-pointer"
+                     data-product-id="5"
+                     data-product-name="Fitness Tracker Watch"
+                     data-product-price="120.00"
+                     data-product-desc="Track your health and fitness goals effortlessly. Monitors heart rate, steps, and sleep patterns. A perfect companion for an active lifestyle."
+                     data-product-img="https://placehold.co/400x300/a7ffeb/ffffff?text=Product+Image+5">
+                    <img src="watch.jpg" alt="Product 5" class="w-full h-48 object-cover object-center">
+                    <div class="p-6">
+                        <h3 class="text-xl font-semibold text-gray-800 mb-2">Fitness Tracker Watch</h3>
+                        <p class="text-gray-600 text-sm mb-4">Track your health and fitness goals effortlessly.</p>
+                        <div class="flex justify-between items-center mb-4">
+                            <span class="text-2xl font-bold text-indigo-600">$120.00</span>
+                            <span class="text-yellow-500">★★★★☆</span>
+                        </div>
+                        <button class="add-to-cart-btn w-full bg-indigo-600 text-white py-3 px-4 rounded-lg font-semibold hover:bg-indigo-700 transition-colors duration-200">Quick View</button>
+                    </div>
+                </div>
+
+                <!-- Product Card 6 -->
+                <div class="product-card bg-white rounded-xl shadow-lg overflow-hidden transform transition-transform duration-300 hover:scale-105 hover:shadow-xl cursor-pointer"
+                     data-product-id="6"
+                     data-product-name="Wireless Gaming Mouse"
+                     data-product-price="75.00"
+                     data-product-desc="Precision and speed for your gaming sessions. Customizable buttons and RGB lighting. Designed for competitive gamers and casual players alike."
+                     data-product-img="https://placehold.co/400x300/ffd180/ffffff?text=Product+Image+6">
+                    <img src="mouse.webp" alt="Product 6" class="w-full h-48 object-cover object-center">
+                    <div class="p-6">
+                        <h3 class="text-xl font-semibold text-gray-800 mb-2">Wireless Gaming Mouse</h3>
+                        <p class="text-gray-600 text-sm mb-4">Precision and speed for your gaming sessions.</p>
+                        <div class="flex justify-between items-center mb-4">
+                            <span class="text-2xl font-bold text-indigo-600">$75.00</span>
+                            <span class="text-yellow-500">★★★★★</span>
+                        </div>
+                        <button class="add-to-cart-btn w-full bg-indigo-600 text-white py-3 px-4 rounded-lg font-semibold hover:bg-indigo-700 transition-colors duration-200">Quick View</button>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer Section -->
+    <footer class="bg-gray-800 text-white py-8 px-6 md:px-10 lg:px-16 mt-12 rounded-t-lg">
+        <div class="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center">
+            <div class="mb-4 md:mb-0">
+                <h4 class="text-xl font-bold">Mini Store</h4>
+                <p class="text-sm text-gray-400">&copy; 2025 All rights reserved.</p>
+            </div>
+            <div class="flex space-x-6">
+                <a href="#" class="text-gray-400 hover:text-white transition-colors duration-200">Privacy Policy</a>
+                <a href="#" class="text-gray-400 hover:text-white transition-colors duration-200">Terms of Service</a>
+                <a href="#" class="text-gray-400 hover:text-white transition-colors duration-200">FAQ</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Product Detail Modal -->
+    <div id="product-modal" class="hidden fixed inset-0 bg-gray-900 bg-opacity-75 flex items-center justify-center p-4 z-50">
+        <div class="bg-white rounded-lg shadow-2xl p-6 w-full max-w-2xl transform scale-95 opacity-0 transition-all duration-300 ease-out" id="modal-content">
+            <div class="flex justify-end">
+                <button id="close-modal-btn" class="text-gray-500 hover:text-gray-700 focus:outline-none">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+                </button>
+            </div>
+            <div class="flex flex-col md:flex-row gap-6 mt-4">
+                <div class="md:w-1/2">
+                    <img id="modal-product-img" src="" alt="Product Image" class="w-full h-64 object-contain rounded-lg border border-gray-200 p-2">
+                </div>
+                <div class="md:w-1/2">
+                    <h2 id="modal-product-name" class="text-3xl font-bold text-gray-800 mb-2"></h2>
+                    <p id="modal-product-price" class="text-2xl font-bold text-indigo-600 mb-4"></p>
+                    <p id="modal-product-desc" class="text-gray-700 mb-6 text-base"></p>
+
+                    <div class="flex items-center space-x-4 mb-6">
+                        <label for="quantity" class="text-gray-700 font-medium">Quantity:</label>
+                        <input type="number" id="modal-product-quantity" value="1" min="1" class="w-20 p-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                    </div>
+
+                    <button id="add-to-cart-from-modal-btn" class="w-full bg-indigo-600 text-white py-3 px-6 rounded-lg font-semibold hover:bg-indigo-700 transition-colors duration-200 shadow-md">Add to Cart</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Cart Section Modal -->
+    <div id="cart-modal" class="hidden fixed inset-0 bg-gray-900 bg-opacity-75 flex items-center justify-center p-4 z-50">
+        <div class="bg-white rounded-lg shadow-2xl p-6 w-full max-w-lg transform scale-95 opacity-0 transition-all duration-300 ease-out" id="cart-modal-content">
+            <div class="flex justify-between items-center mb-4 border-b pb-3">
+                <h2 class="text-2xl font-bold text-gray-800">Your Shopping Cart</h2>
+                <button id="close-cart-modal-btn" class="text-gray-500 hover:text-gray-700 focus:outline-none">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+                </button>
+            </div>
+            <div id="cart-items-container" class="max-h-80 overflow-y-auto mb-6">
+                <!-- Cart items will be dynamically inserted here by JavaScript -->
+                <p class="text-gray-600 text-center py-4">Your cart is empty.</p>
+            </div>
+            <div class="flex justify-between items-center pt-4 border-t border-gray-200">
+                <span class="text-xl font-bold text-gray-800">Total:</span>
+                <span id="cart-total" class="text-2xl font-bold text-indigo-600">$0.00</span>
+            </div>
+            <div class="mt-6 flex flex-col sm:flex-row space-y-3 sm:space-y-0 sm:space-x-3">
+                <button id="continue-shopping-btn" class="w-full sm:w-1/2 bg-gray-200 text-gray-800 py-3 px-6 rounded-lg font-semibold hover:bg-gray-300 transition-colors duration-200">Continue Shopping</button>
+                <button id="buy-now-btn" class="w-full sm:w-1/2 bg-indigo-600 text-white py-3 px-6 rounded-lg font-semibold hover:bg-indigo-700 transition-colors duration-200 shadow-md">Buy Now</button>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- Back to Top Button -->
+    <button id="back-to-top-btn" class="fixed bottom-6 right-6 bg-indigo-600 text-white p-3 rounded-full shadow-lg hover:bg-indigo-700 transition-all duration-300 transform scale-0 opacity-0 group focus:outline-none">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 10l7-7m0 0l7 7m-7-7v18"></path></svg>
+    </button>
+
+    <!-- Link to external JavaScript file -->
+    <script src="script.js"></script>
+</body>
+</html>

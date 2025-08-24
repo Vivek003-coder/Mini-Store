@@ -1,0 +1,53 @@
+/* style.css */
+
+body {
+    font-family: 'Inter', sans-serif;
+    background-color: #f8f8f8;
+}
+
+/* Modal specific styles */
+/* These styles are for the modal animation */
+#product-modal.show, #cart-modal.show {
+    display: flex; /* Make it visible when 'show' class is added by JS */
+}
+
+#product-modal.show #modal-content, #cart-modal.show #cart-modal-content {
+    animation: zoomIn 0.3s ease-out forwards; /* Apply zoom-in animation */
+}
+
+#product-modal:not(.show) #modal-content, #cart-modal:not(.show) #cart-modal-content {
+    animation: zoomOut 0.3s ease-in forwards; /* Apply zoom-out animation when hidden */
+}
+
+@keyframes zoomIn {
+    from {
+        transform: scale(0.95);
+        opacity: 0;
+    }
+    to {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
+@keyframes zoomOut {
+    from {
+        transform: scale(1);
+        opacity: 1;
+    }
+    to {
+        transform: scale(0.95);
+        opacity: 0;
+    }
+}
+
+/* Back to Top Button animation */
+#back-to-top-btn.show {
+    transform: scale(1);
+    opacity: 1;
+}
+
+#back-to-top-btn:not(.show) {
+    transform: scale(0);
+    opacity: 0;
+}
